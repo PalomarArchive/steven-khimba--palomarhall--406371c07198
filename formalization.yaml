@@ -1,0 +1,151 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Weak Hall's conjecture from abc"
+  description: >-
+    A Lean 4 proof of the weak Hall conjecture: for every epsilon > 0 there
+    is a positive constant C such that |y^2-x^3| is greater than
+    C|x|^(1/2-epsilon) whenever the integer square and cube differ.  A second
+    theorem shows that any prescribed coefficient works uniformly once |x|
+    is sufficiently large.  The proof applies OpenAI's formal abc theorem.
+  authors:
+    - "Steven Kearney"
+  responsible_maintainers:
+    - "Steven Kearney <steven@khimba.ai>"
+  license: "Apache-2.0"
+
+sources:
+  - title: "Hall's conjecture"
+    contributors:
+      - name: "Marshall Hall Jr."
+        role: "conjecture proposer"
+    id: "https://en.wikipedia.org/wiki/Hall%27s_conjecture"
+    type: "web article"
+    relationship: "formalizes"
+    note: >-
+      Source for the classical conjecture and its weak exponent formulation.
+      The submitted weak Hall target was checked by definitional equality
+      against Formal Conjectures commit
+      9097e2f90e66d2f6244209cb1c07f7120d17ec53.
+    author_endorsement: "not-contacted"
+
+  - title: "The abc conjecture - December 11, 2026"
+    id: "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/The-abc-conjecture-December-11-2026"
+    type: "article and formal proof"
+    location: "Theorem D and the Lean constant-form abc theorem"
+    relationship: "adapts"
+    note: >-
+      The project includes and imports the pinned Lean proof of abc. OpenAI
+      describes the mathematical manuscripts as outputs of an unnamed
+      internal model.
+    license: "Apache-2.0 (Lean sources)"
+    author_endorsement: "not-contacted"
+
+  - title: "Left to Solve reduction of weak Hall from abc"
+    contributors:
+      - name: "tox5tox5"
+        role: "Lean proof contributor"
+    id: "https://github.com/lefttosolve2/open-math-agents/tree/e123e2b36501ac044cc3c7a538c70b62c26bad82"
+    type: "formal proof development"
+    relationship: "adapts"
+    note: >-
+      Source of the abc reduction and elementary coprime-triple proof, adapted
+      for the standalone package. Steven Kearney added the eventual-gap
+      corollary and integrated the proof with the pinned abc development.
+    license: "Apache-2.0"
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/tree/9097e2f90e66d2f6244209cb1c07f7120d17ec53/FormalConjectures/Wikipedia/Hall.lean"
+    relationship: "adapts"
+    note: "Pinned source of the weak Hall definition and target statement."
+  - id: "https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI"
+    relationship: "builds-on"
+    note: "Pinned source of the proved abc theorem imported by the solution."
+
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11D25"
+    - "11D41"
+
+status:
+  scope: >-
+    The weak Hall lower bound with every exponent 1/2-epsilon, and its
+    uniform large-input strengthening with any prescribed coefficient. The
+    exact exponent 1/2 in Hall's original conjecture is not claimed.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Hall.weak_hall_conjecture"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+    - declaration: "Hall.eventual_gap"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "OpenAI Codex (model version not recorded)"
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Codex worked in a local Lean project with pinned Mathlib and OpenAI
+        proof sources. Lake builds, statement comparison, source-hash checks
+        and axiom audits were used during development.
+      prompting_notes: >-
+        Steven Kearney directed proof integration and verification. Codex
+        adapted the credited reduction, developed the large-input corollary
+        and prepared the standalone package. Complete prompt transcripts are
+        not included in the repository.
+      cost:
+        hardware: "API-backed model use and a local Apple Silicon Mac"
+  notes: >-
+    The development record does not establish a reliable wall-time or
+    monetary-cost total, so neither is reported.
+
+fidelity:
+  divergences: >-
+    Hall.weak_hall_conjecture matches the pinned Formal Conjectures target by
+    definitional equality in a separate comparison. Hall.eventual_gap is an
+    additional corollary derived by applying the weak result with epsilon/2.
+    The exact exponent 1/2 is outside the submitted result.
+
+review:
+  status: "self-assessed"
+  notes: >-
+    The original Lean 4.34.1 build checked both declarations, and its axiom
+    audit reported only propext, Classical.choice and Quot.sound. The Palomar
+    process independently rebuilds and compares the submitted port.
+
+alignment:
+  namespace: "Hall"
+  statements:
+    - source: "Weak Hall: every exponent 1/2-epsilon admits a positive constant"
+      lean: "Hall.weak_hall_conjecture"
+      module: "Solution"
+      status: "proved"
+    - source: "Any coefficient works beyond a sufficiently large input threshold"
+      lean: "Hall.eventual_gap"
+      module: "Solution"
+      status: "proved"
+
+acknowledgements: >-
+  Steven Kearney used OpenAI Codex to integrate and check this formalization.
+  OpenAI's pinned abc development supplies the theorem used by both results.
+  The reduction and coprime-triple proof adapt a credited Left to Solve
+  contribution by tox5tox5. The weak Hall target comes from Formal
+  Conjectures. Lean, Mathlib and all cited contributors retain their credits.
